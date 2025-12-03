@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'english-trainer-v1';
+const CACHE_NAME = 'english-trainer-v2';
 const FILES_TO_CACHE = [
   './',
   './index.html',
