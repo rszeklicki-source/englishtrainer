@@ -1,0 +1,840 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <title>English Trainer – Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#020617" />
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --danger: #f87171;
+      --success: #4ade80;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #020617 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 12px;
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(2,6,23,1));
+      box-shadow: 0 18px 60px rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(31,41,55,0.95);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.25), transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 0, #facc15, #f97316 40%, #0f172a 85%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .stage-toggle {
+      display: flex;
+      background: rgba(15,23,42,0.95);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid rgba(148,163,184,0.3);
+    }
+    .stage-btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.18s ease-out;
+    }
+    .stage-btn span.icon {
+      font-size: 14px;
+    }
+    .stage-btn.active {
+      background: radial-gradient(circle at top, var(--accent-strong), var(--accent));
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(15,23,42,0.9), 0 10px 30px rgba(56,189,248,0.5);
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      min-height: 0;
+    }
+    @media (max-width: 800px) {
+      main { grid-template-columns: 1fr; }
+      .side-panel { display: none; }
+      .app-shell { margin: 8px; border-radius: 20px; }
+    }
+    .stage-panel {
+      padding: 14px 16px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stage-panel.active { display: flex; }
+    .card {
+      border-radius: 18px;
+      border: 1px solid rgba(31,41,55,0.95);
+      padding: 14px 14px 12px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.08), rgba(15,23,42,0.98));
+      box-shadow: 0 14px 45px rgba(0,0,0,0.8);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(30,64,175,0.95);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .progress-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, var(--accent-strong), var(--accent));
+      box-shadow: 0 0 10px rgba(56,189,248,0.9);
+    }
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .stat {
+      flex: 1;
+      min-width: 120px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(31,41,55,0.95);
+    }
+    .stat strong {
+      color: var(--text);
+      font-size: 12px;
+    }
+    .big-word {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      padding: 12px 10px 8px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(15,23,42,1), #020617);
+      border: 1px solid rgba(31,41,55,0.95);
+      box-shadow: inset 0 0 0 1px rgba(15,23,42,1);
+      margin-bottom: 8px;
+    }
+    .big-word .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 3px;
+    }
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .answers-grid { grid-template-columns: 1fr; }
+    }
+    .answer-btn {
+      border-radius: 14px;
+      border: 1px solid rgba(31,41,55,0.95);
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), #020617);
+      padding: 9px 11px;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.75);
+      transition: all 0.15s ease-out;
+    }
+    .answer-btn .label { font-weight: 500; }
+    .answer-btn .hint {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    .answer-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56,189,248,0.5);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.85);
+    }
+    .answer-btn.correct {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border-color: rgba(22,163,74,0.95);
+      box-shadow: 0 14px 40px rgba(22,163,74,0.8);
+    }
+    .answer-btn.wrong {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      border-color: rgba(248,113,113,0.95);
+      box-shadow: 0 14px 40px rgba(248,113,113,0.95);
+    }
+    .feedback {
+      margin-top: 6px;
+      font-size: 13px;
+      min-height: 18px;
+    }
+    .feedback.ok { color: var(--success); }
+    .feedback.bad { color: var(--danger); }
+    .btn-secondary {
+      margin-top: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.95);
+      background: rgba(15,23,42,0.98);
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(148,163,184,0.9);
+      color: var(--text);
+    }
+    .mini-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .sentence-container {
+      border-radius: 14px;
+      border: 1px solid rgba(31,41,55,0.95);
+      padding: 10px 11px 8px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), rgba(15,23,42,0.98));
+      box-shadow: 0 12px 40px rgba(0,0,0,0.85);
+      margin-bottom: 8px;
+    }
+    .sentence-text {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .gap-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .gap-select {
+      margin: 0 3px;
+      border-radius: 10px;
+      padding: 4px 26px 4px 8px;
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(55,65,81,0.95);
+      color: var(--text);
+      font-size: 14px;
+      appearance: none;
+      cursor: pointer;
+    }
+    .gap-wrapper::after {
+      content: "▾";
+      position: absolute;
+      right: 8px;
+      font-size: 10px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .gap-select.correct {
+      background: linear-gradient(135deg, rgba(22,163,74,0.1), rgba(15,23,42,1));
+      border-color: rgba(22,163,74,0.95);
+      box-shadow: 0 0 0 1px rgba(21,128,61,0.85);
+    }
+    .gap-select.wrong {
+      background: linear-gradient(135deg, rgba(248,113,113,0.15), rgba(15,23,42,1));
+      border-color: rgba(248,113,113,0.95);
+      box-shadow: 0 0 0 1px rgba(185,28,28,0.85);
+    }
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at top, var(--accent-strong), var(--accent));
+      padding: 9px 16px;
+      font-size: 13px;
+      color: #020617;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(56,189,248,0.7);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-0.5px);
+    }
+    .side-panel {
+      padding: 14px 14px 12px;
+      border-left: 1px solid rgba(31,41,55,0.95);
+      background: radial-gradient(circle at top, rgba(30,64,175,0.35), rgba(15,23,42,1));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .side-card {
+      border-radius: 14px;
+      border: 1px solid rgba(31,41,55,0.95);
+      background: rgba(15,23,42,0.96);
+      padding: 9px 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+    }
+    .side-card h3 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .error-box {
+      font-size: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(248,113,113,0.85);
+      background: rgba(127,29,29,0.7);
+      padding: 7px 9px;
+      margin-top: 6px;
+      display: none;
+    }
+    footer {
+      padding: 8px 12px 9px;
+      border-top: 1px solid rgba(31,41,55,0.95);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      header { flex-direction: column; align-items: stretch; }
+      .stage-toggle { width: 100%; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div class="brand">
+      <div class="brand-logo">EN</div>
+      <div class="brand-text">
+        <div class="brand-title">English Trainer</div>
+        <div class="brand-subtitle">Słówka + gramatyka • progres zapisany</div>
+      </div>
+    </div>
+    <div class="stage-toggle">
+      <button class="stage-btn active" data-stage="stage1"><span class="icon">🔤</span><span>Słownictwo</span></button>
+      <button class="stage-btn" data-stage="stage2"><span class="icon">✍️</span><span>Luki w tekście</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage1" class="stage-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔤 Etap 1 – słówka PL → EN</div>
+          <div class="progress-pill">
+            <span class="dot"></span>
+            <span><span id="vocab-progress">0</span> / <span id="vocab-total">0</span> słów</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <span>Postęp</span>
+            <strong id="vocab-percent">0%</strong>
+          </div>
+          <div class="stat">
+            <span>Ostatnie 10 odpowiedzi</span>
+            <strong id="vocab-streak">–</strong>
+          </div>
+        </div>
+        <div class="big-word">
+          <span class="label">Przetłumacz na angielski</span>
+          <span id="pl-word">Ładowanie słówek…</span>
+        </div>
+        <div class="answers-grid" id="vocab-answers"></div>
+        <div class="feedback" id="vocab-feedback"></div>
+        <button class="btn-secondary" id="vocab-skip">➜ Pomiń słowo</button>
+        <div id="vocab-error" class="error-box"></div>
+      </div>
+    </section>
+
+    <section id="stage2" class="stage-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✍️ Etap 2 – luki w zdaniach</div>
+          <div class="progress-pill">
+            <span class="dot"></span>
+            <span>Zadanie <span id="gap-index">1</span> / <span id="gap-total">1</span></span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <span>Idealnie za 1. razem</span>
+            <strong id="gap-perfect">0</strong>
+          </div>
+          <div class="stat">
+            <span>Wszystkie zadania</span>
+            <strong id="gap-done">0</strong>
+          </div>
+        </div>
+        <div class="mini-label">Uzupełnij zdanie, wybierając poprawne formy z listy.</div>
+        <div class="sentence-container">
+          <div class="sentence-text" id="gap-sentence">Ładowanie zadań…</div>
+        </div>
+        <div class="feedback" id="gap-feedback"></div>
+        <button class="btn-primary" id="gap-next" style="display:none;">Następne zadanie ➜</button>
+        <div id="gap-error" class="error-box"></div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="side-card">
+        <h3>Jak to działa?</h3>
+        <p>
+          Dane są ładowane z plików <code>words.json</code> i <code>sentences.json</code>,
+          które możesz dowolnie rozbudowywać (5000 słów, 2000 zadań i więcej).
+        </p>
+      </div>
+      <div class="side-card">
+        <h3>Instalacja jako aplikacja</h3>
+        <p>
+          Po wrzuceniu na serwer (np. GitHub Pages) otwórz stronę w telefonie i wybierz
+          „Dodaj do ekranu głównego”. Dzięki manifestowi i service workerowi zachowuje
+          się jak natywna apka.
+        </p>
+      </div>
+      <div class="side-card">
+        <h3>Progres</h3>
+        <p>
+          Postęp (które słowo / które zadanie) jest zapisany w <code>localStorage</code>.
+          Możesz wracać, przełączać etapy – nic nie przepada.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>English Trainer – online • działa offline po pierwszym wejściu.</span>
+    <span>Słówka i zdania możesz podmienić pod swój poziom.</span>
+  </footer>
+</div>
+
+<script>
+  // ======== STAN I ELEMENTY ========
+  let vocabulary = [];
+  let gapExercises = [];
+
+  function getStoredInt(key, defVal) {
+    const raw = localStorage.getItem(key);
+    if (raw === null || raw === undefined) return defVal;
+    const n = parseInt(raw, 10);
+    return isNaN(n) ? defVal : n;
+  }
+
+  let vocabIndex   = getStoredInt("online_vocab_index", 0);
+  let vocabCorrect = getStoredInt("online_vocab_correct", 0);
+  let vocabTotal   = getStoredInt("online_vocab_total", 0);
+  let vocabLast10  = JSON.parse(localStorage.getItem("online_vocab_last10") || "[]");
+
+  let gapIndex     = getStoredInt("online_gap_index", 0);
+  let gapPerfect   = getStoredInt("online_gap_perfect", 0);
+  let gapDone      = getStoredInt("online_gap_done", 0);
+
+  const currentStageStored = localStorage.getItem("online_current_stage") || "stage1";
+
+  const stageButtons = document.querySelectorAll(".stage-btn");
+  const stagePanels  = {
+    stage1: document.getElementById("stage1"),
+    stage2: document.getElementById("stage2"),
+  };
+
+  const plWordEl        = document.getElementById("pl-word");
+  const answersContainer= document.getElementById("vocab-answers");
+  const vocabFeedbackEl = document.getElementById("vocab-feedback");
+  const vocabSkipBtn    = document.getElementById("vocab-skip");
+  const vocabProgressEl = document.getElementById("vocab-progress");
+  const vocabTotalEl    = document.getElementById("vocab-total");
+  const vocabPercentEl  = document.getElementById("vocab-percent");
+  const vocabStreakEl   = document.getElementById("vocab-streak");
+  const vocabErrorEl    = document.getElementById("vocab-error");
+
+  const gapSentenceEl   = document.getElementById("gap-sentence");
+  const gapFeedbackEl   = document.getElementById("gap-feedback");
+  const gapNextBtn      = document.getElementById("gap-next");
+  const gapIndexEl      = document.getElementById("gap-index");
+  const gapTotalEl      = document.getElementById("gap-total");
+  const gapPerfectEl    = document.getElementById("gap-perfect");
+  const gapDoneEl       = document.getElementById("gap-done");
+  const gapErrorEl      = document.getElementById("gap-error");
+
+  function setStage(id) {
+    stageButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.stage === id));
+    Object.entries(stagePanels).forEach(([key, el]) => el.classList.toggle("active", key === id));
+    localStorage.setItem("online_current_stage", id);
+  }
+
+  stageButtons.forEach(btn => btn.addEventListener("click", () => setStage(btn.dataset.stage)));
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // ======== ETAP 1 – słownictwo ========
+  let currentCorrectEn = null;
+  let vocabLocked = false;
+
+  function updateVocabStats() {
+    const total = vocabulary.length;
+    vocabTotalEl.textContent    = total.toString();
+    vocabProgressEl.textContent = Math.min(vocabIndex, total).toString();
+    const percent = total > 0 ? Math.round((vocabIndex / total) * 100) : 0;
+    vocabPercentEl.textContent  = percent + "%";
+    if (!vocabLast10 || vocabLast10.length === 0) {
+      vocabStreakEl.textContent = "–";
+    } else {
+      const ok = vocabLast10.filter(Boolean).length;
+      vocabStreakEl.textContent = ok + "/" + vocabLast10.length;
+    }
+  }
+
+  function saveVocabState() {
+    localStorage.setItem("online_vocab_index",   String(vocabIndex));
+    localStorage.setItem("online_vocab_correct", String(vocabCorrect));
+    localStorage.setItem("online_vocab_total",   String(vocabTotal));
+    localStorage.setItem("online_vocab_last10",  JSON.stringify(vocabLast10.slice(-10)));
+  }
+
+  function loadNextVocabWord(skipIncreaseIndex=false) {
+    vocabFeedbackEl.textContent = "";
+    vocabFeedbackEl.className   = "feedback";
+    vocabErrorEl.style.display  = "none";
+    answersContainer.innerHTML  = "";
+    vocabLocked = false;
+
+    if (!vocabulary || vocabulary.length === 0) {
+      plWordEl.textContent = "Brak słówek – sprawdź plik words.json.";
+      vocabErrorEl.textContent = "Baza słówek jest pusta lub nie została poprawnie wczytana.";
+      vocabErrorEl.style.display = "block";
+      return;
+    }
+    if (vocabIndex >= vocabulary.length) vocabIndex = 0;
+
+    const entry = vocabulary[vocabIndex];
+    plWordEl.textContent = entry.pl;
+    currentCorrectEn     = entry.en;
+
+    const allOptions = vocabulary.map(v => v.en);
+    const unique     = [...new Set(allOptions)];
+    const wrongOpts  = unique.filter(opt => opt !== currentCorrectEn);
+    const choices    = [currentCorrectEn, ...shuffleArray(wrongOpts).slice(0,3)];
+    const finalChoices = shuffleArray(choices);
+
+    finalChoices.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.className = "answer-btn";
+      btn.innerHTML = '<span class="label">'+choice+'</span><span class="hint">tap to choose</span>';
+      btn.dataset.en = choice;
+      btn.addEventListener("click", () => handleVocabAnswer(btn));
+      answersContainer.appendChild(btn);
+    });
+
+    updateVocabStats();
+    if (!skipIncreaseIndex) {
+      vocabIndex++;
+      saveVocabState();
+    }
+  }
+
+  function handleVocabAnswer(btn) {
+    if (vocabLocked) return;
+    const chosen  = btn.dataset.en;
+    const correct = chosen === currentCorrectEn;
+
+    vocabTotal++;
+    vocabLast10.push(correct);
+    vocabLast10 = vocabLast10.slice(-10);
+
+    if (correct) {
+      vocabCorrect++;
+      btn.classList.add("correct");
+      vocabFeedbackEl.textContent = "Świetnie! Poprawna odpowiedź.";
+      vocabFeedbackEl.classList.add("ok");
+      vocabLocked = true;
+      saveVocabState();
+      updateVocabStats();
+      setTimeout(() => loadNextVocabWord(), 650);
+    } else {
+      btn.classList.add("wrong");
+      vocabFeedbackEl.textContent = "Nie do końca. Spróbuj jeszcze raz.";
+      vocabFeedbackEl.classList.add("bad");
+      saveVocabState();
+      updateVocabStats();
+    }
+  }
+
+  vocabSkipBtn.addEventListener("click", () => {
+    vocabFeedbackEl.textContent = "Słowo pominięte. Lecimy dalej.";
+    vocabFeedbackEl.className   = "feedback";
+    setTimeout(() => loadNextVocabWord(), 300);
+  });
+
+  // ======== ETAP 2 – luki w zdaniach ========
+  let gapFirstTry = true;
+
+  function updateGapStats() {
+    const total = gapExercises.length;
+    gapTotalEl.textContent = total.toString();
+    gapIndexEl.textContent = (gapIndex + 1) > total ? total.toString() : (gapIndex + 1).toString();
+    gapPerfectEl.textContent = String(gapPerfect);
+    gapDoneEl.textContent    = String(gapDone);
+  }
+
+  function saveGapState() {
+    localStorage.setItem("online_gap_index",   String(gapIndex));
+    localStorage.setItem("online_gap_perfect", String(gapPerfect));
+    localStorage.setItem("online_gap_done",    String(gapDone));
+  }
+
+  function renderGapExercise() {
+    gapFeedbackEl.textContent = "";
+    gapFeedbackEl.className   = "feedback";
+    gapErrorEl.style.display  = "none";
+    gapNextBtn.style.display  = "none";
+
+    if (!gapExercises || gapExercises.length === 0) {
+      gapSentenceEl.textContent = "Brak zadań – sprawdź plik sentences.json.";
+      gapErrorEl.textContent    = "Baza zadań jest pusta lub nie została poprawnie wczytana.";
+      gapErrorEl.style.display  = "block";
+      return;
+    }
+    if (gapIndex >= gapExercises.length) gapIndex = 0;
+
+    const ex    = gapExercises[gapIndex];
+    const parts = ex.template.split("___");
+    const span  = document.createElement("span");
+    gapFirstTry = true;
+
+    parts.forEach((part, idx) => {
+      span.append(document.createTextNode(part));
+      if (idx < ex.blanks.length) {
+        const blank   = ex.blanks[idx];
+        const wrapper = document.createElement("span");
+        wrapper.className = "gap-wrapper";
+
+        const select = document.createElement("select");
+        select.className      = "gap-select";
+        select.dataset.correct = blank.correct;
+
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = "…";
+        select.appendChild(empty);
+
+        shuffleArray(blank.options).forEach(opt => {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = opt;
+          select.appendChild(o);
+        });
+
+        select.addEventListener("change", handleGapChange);
+        wrapper.appendChild(select);
+        span.appendChild(wrapper);
+      }
+    });
+
+    gapSentenceEl.innerHTML = "";
+    gapSentenceEl.appendChild(span);
+    updateGapStats();
+    saveGapState();
+  }
+
+  function handleGapChange() {
+    const selects = gapSentenceEl.querySelectorAll(".gap-select");
+    let anyWrong = false;
+    let anyEmpty = false;
+
+    selects.forEach(sel => {
+      const val = sel.value;
+      const cor = sel.dataset.correct;
+
+      if (!val) {
+        sel.classList.remove("correct","wrong");
+        anyEmpty = true;
+        return;
+      }
+      if (val === cor) {
+        sel.classList.add("correct");
+        sel.classList.remove("wrong");
+      } else {
+        sel.classList.add("wrong");
+        sel.classList.remove("correct");
+        anyWrong = true;
+      }
+    });
+
+    if (anyWrong) {
+      gapFirstTry = false;
+      gapFeedbackEl.textContent = "Coś się nie zgadza. Popraw błędne formy.";
+      gapFeedbackEl.className   = "feedback bad";
+      gapNextBtn.style.display  = "none";
+      return;
+    }
+    if (anyEmpty) {
+      gapFeedbackEl.textContent = "";
+      gapFeedbackEl.className   = "feedback";
+      gapNextBtn.style.display  = "none";
+      return;
+    }
+
+    gapDone++;
+    if (gapFirstTry) gapPerfect++;
+
+    gapFeedbackEl.textContent = "Bardzo dobrze! Wszystko poprawnie.";
+    gapFeedbackEl.className   = "feedback ok";
+    gapNextBtn.style.display  = "inline-flex";
+    saveGapState();
+    updateGapStats();
+  }
+
+  gapNextBtn.addEventListener("click", () => {
+    gapIndex++;
+    if (gapIndex >= gapExercises.length) gapIndex = 0;
+    renderGapExercise();
+  });
+
+  // ======== ŁADOWANIE DANYCH Z JSON ========
+  async function loadDataAndStart() {
+    try {
+      const [wRes, sRes] = await Promise.all([
+        fetch("words.json"),
+        fetch("sentences.json"),
+      ]);
+      if (!wRes.ok) throw new Error("Nie można wczytać words.json");
+      if (!sRes.ok) throw new Error("Nie można wczytać sentences.json");
+
+      vocabulary   = await wRes.json();
+      gapExercises = await sRes.json();
+
+      setStage(currentStageStored);
+      loadNextVocabWord(true);
+      renderGapExercise();
+    } catch (err) {
+      console.error(err);
+      plWordEl.textContent = "Błąd ładowania danych.";
+      vocabErrorEl.textContent = "Nie udało się wczytać plików JSON. Sprawdź, czy words.json i sentences.json są obok index.html.";
+      vocabErrorEl.style.display = "block";
+      gapSentenceEl.textContent = "Błąd ładowania danych.";
+      gapErrorEl.textContent = "Nie udało się wczytać plików JSON.";
+      gapErrorEl.style.display = "block";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadDataAndStart();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(err => {
+        console.warn("SW registration failed", err);
+      });
+    }
+  });
+</script>
+</body>
+</html>

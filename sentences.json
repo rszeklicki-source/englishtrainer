@@ -1,0 +1,48 @@
+[
+  {
+    "template": "Yesterday I ___ to the gym and ___ weights.",
+    "blanks": [
+      {
+        "correct": "went",
+        "options": [
+          "go",
+          "went",
+          "gone",
+          "going"
+        ]
+      },
+      {
+        "correct": "lifted",
+        "options": [
+          "lift",
+          "lifting",
+          "lifts",
+          "lifted"
+        ]
+      }
+    ]
+  },
+  {
+    "template": "She usually ___ coffee in the morning but today she ___ tea.",
+    "blanks": [
+      {
+        "correct": "drinks",
+        "options": [
+          "drink",
+          "drinks",
+          "is drinking",
+          "drank"
+        ]
+      },
+      {
+        "correct": "is drinking",
+        "options": [
+          "drink",
+          "drank",
+          "is drinking",
+          "has drunk"
+        ]
+      }
+    ]
+  }
+]
