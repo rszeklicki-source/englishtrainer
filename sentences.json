@@ -1,48 +1,475 @@
 [
   {
-    "template": "Yesterday I ___ to the gym and ___ weights.",
+    "template": "Yesterday I ___ to the gym and ___ chest.",
     "blanks": [
-      {
-        "correct": "went",
-        "options": [
-          "go",
-          "went",
-          "gone",
-          "going"
-        ]
-      },
-      {
-        "correct": "lifted",
-        "options": [
-          "lift",
-          "lifting",
-          "lifts",
-          "lifted"
-        ]
-      }
+      { "correct": "went", "options": ["went", "go", "going", "gone"] },
+      { "correct": "trained", "options": ["trained", "train", "training", "trains"] }
     ]
   },
   {
-    "template": "She usually ___ coffee in the morning but today she ___ tea.",
+    "template": "He usually ___ to work by car, but today he ___ by bike.",
     "blanks": [
-      {
-        "correct": "drinks",
-        "options": [
-          "drink",
-          "drinks",
-          "is drinking",
-          "drank"
-        ]
-      },
-      {
-        "correct": "is drinking",
-        "options": [
-          "drink",
-          "drank",
-          "is drinking",
-          "has drunk"
-        ]
-      }
+      { "correct": "drives", "options": ["drives", "drive", "is driving", "drove"] },
+      { "correct": "is going", "options": ["goes", "is going", "went", "has gone"] }
+    ]
+  },
+  {
+    "template": "We ___ a meeting with the community tomorrow, so I ___ the documents now.",
+    "blanks": [
+      { "correct": "have", "options": ["have", "had", "are having", "will have"] },
+      { "correct": "am preparing", "options": ["prepare", "am preparing", "prepared", "have prepared"] }
+    ]
+  },
+  {
+    "template": "They ___ the façade last year and now it ___ much better.",
+    "blanks": [
+      { "correct": "renovated", "options": ["renovated", "renovate", "are renovating", "have renovated"] },
+      { "correct": "looks", "options": ["looks", "look", "is looking", "looked"] }
+    ]
+  },
+  {
+    "template": "If the tenants ___ on time, we ___ a reminder.",
+    "blanks": [
+      { "correct": "do not pay", "options": ["do not pay", "did not pay", "are not paying", "have not paid"] },
+      { "correct": "send", "options": ["send", "sends", "sent", "will sent"] }
+    ]
+  },
+  {
+    "template": "Right now the electrician ___ the installation and he ___ wires in the corridor.",
+    "blanks": [
+      { "correct": "is checking", "options": ["checks", "is checking", "checked", "has checked"] },
+      { "correct": "is replacing", "options": ["replaces", "is replacing", "replaced", "has replaced"] }
+    ]
+  },
+  {
+    "template": "I ___ already ___ the offer to three contractors.",
+    "blanks": [
+      { "correct": "have", "options": ["have", "has", "had", "am"] },
+      { "correct": "sent", "options": ["sent", "send", "sending", "sends"] }
+    ]
+  },
+  {
+    "template": "She ___ in this office for ten years and she still ___ her job.",
+    "blanks": [
+      { "correct": "has worked", "options": ["has worked", "worked", "works", "is working"] },
+      { "correct": "likes", "options": ["likes", "like", "is liking", "liked"] }
+    ]
+  },
+  {
+    "template": "By the end of this week, we ___ all the annual inspections and ___ the reports.",
+    "blanks": [
+      { "correct": "will finish", "options": ["finish", "finished", "will finish", "have finished"] },
+      { "correct": "send", "options": ["send", "sent", "are sending", "have sent"] }
+    ]
+  },
+  {
+    "template": "When I ___ the building yesterday, the cleaners ___ the staircase.",
+    "blanks": [
+      { "correct": "visited", "options": ["visited", "visit", "was visiting", "have visited"] },
+      { "correct": "were washing", "options": ["wash", "were washing", "washed", "have washed"] }
+    ]
+  },
+  {
+    "template": "We usually ___ the grass on Monday, but this week we ___ it on Wednesday.",
+    "blanks": [
+      { "correct": "cut", "options": ["cut", "cuts", "are cutting", "cutting"] },
+      { "correct": "are doing", "options": ["do", "are doing", "did", "have done"] }
+    ]
+  },
+  {
+    "template": "Last month the community ___ a new cleaning company and the building ___ much cleaner now.",
+    "blanks": [
+      { "correct": "hired", "options": ["hired", "hire", "has hired", "is hiring"] },
+      { "correct": "is", "options": ["is", "was", "has been", "will be"] }
+    ]
+  },
+  {
+    "template": "If we ___ the renovation now, it ___ more expensive next year.",
+    "blanks": [
+      { "correct": "do not start", "options": ["do not start", "did not start", "are not starting", "have not started"] },
+      { "correct": "will be", "options": ["is", "was", "will be", "has been"] }
+    ]
+  },
+  {
+    "template": "I ___ to call the owner, but he ___ me first.",
+    "blanks": [
+      { "correct": "wanted", "options": ["wanted", "want", "was wanting", "have wanted"] },
+      { "correct": "called", "options": ["called", "call", "is calling", "has called"] }
+    ]
+  },
+  {
+    "template": "While the workers ___ the roof, the inspector ___ photos.",
+    "blanks": [
+      { "correct": "were repairing", "options": ["repaired", "were repairing", "repair", "are repairing"] },
+      { "correct": "was taking", "options": ["took", "was taking", "takes", "has taken"] }
+    ]
+  },
+  {
+    "template": "He ___ never ___ in such a big community before.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "had", "is", "was"] },
+      { "correct": "worked", "options": ["worked", "works", "working", "work"] }
+    ]
+  },
+  {
+    "template": "We ___ the offer because the price ___ too high.",
+    "blanks": [
+      { "correct": "rejected", "options": ["rejected", "reject", "have rejected", "are rejecting"] },
+      { "correct": "was", "options": ["was", "is", "has been", "will be"] }
+    ]
+  },
+  {
+    "template": "She ___ always ___ very professional during meetings with owners.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "had", "is", "was"] },
+      { "correct": "been", "options": ["been", "be", "being", "was"] }
+    ]
+  },
+  {
+    "template": "Right now we ___ the annual meeting and the owners ___ questions.",
+    "blanks": [
+      { "correct": "are having", "options": ["have", "are having", "had", "have had"] },
+      { "correct": "are asking", "options": ["ask", "are asking", "asked", "have asked"] }
+    ]
+  },
+  {
+    "template": "I ___ the report while the tenants ___ in the corridor.",
+    "blanks": [
+      { "correct": "was printing", "options": ["printed", "was printing", "print", "have printed"] },
+      { "correct": "were waiting", "options": ["waited", "were waiting", "wait", "are waiting"] }
+    ]
+  },
+  {
+    "template": "The plumber ___ the leak yesterday and now the wall ___ dry.",
+    "blanks": [
+      { "correct": "fixed", "options": ["fixed", "fix", "was fixing", "has fixed"] },
+      { "correct": "is", "options": ["is", "was", "has been", "will be"] }
+    ]
+  },
+  {
+    "template": "If the lift ___ again, we ___ the service company immediately.",
+    "blanks": [
+      { "correct": "breaks down", "options": ["breaks down", "broke down", "is breaking down", "has broken down"] },
+      { "correct": "call", "options": ["call", "called", "are calling", "have called"] }
+    ]
+  },
+  {
+    "template": "They ___ the snow in the morning and by noon the paths ___ clear.",
+    "blanks": [
+      { "correct": "removed", "options": ["removed", "remove", "were removing", "have removed"] },
+      { "correct": "were", "options": ["were", "are", "have been", "will be"] }
+    ]
+  },
+  {
+    "template": "Last year we ___ a big renovation and the community ___ very satisfied.",
+    "blanks": [
+      { "correct": "carried out", "options": ["carried out", "carry out", "was carrying out", "have carried out"] },
+      { "correct": "was", "options": ["was", "is", "has been", "will be"] }
+    ]
+  },
+  {
+    "template": "She ___ the invoices every month and ___ them to the accountant.",
+    "blanks": [
+      { "correct": "prepares", "options": ["prepares", "prepare", "is preparing", "prepared"] },
+      { "correct": "sends", "options": ["sends", "send", "is sending", "sent"] }
+    ]
+  },
+  {
+    "template": "We ___ a new tenant last week and we ___ the contract tomorrow.",
+    "blanks": [
+      { "correct": "found", "options": ["found", "find", "were finding", "have found"] },
+      { "correct": "will sign", "options": ["sign", "signed", "will sign", "have signed"] }
+    ]
+  },
+  {
+    "template": "I usually ___ coffee in the morning, but today I ___ tea.",
+    "blanks": [
+      { "correct": "drink", "options": ["drink", "drinks", "am drinking", "drank"] },
+      { "correct": "am drinking", "options": ["drink", "am drinking", "drank", "have drunk"] }
+    ]
+  },
+  {
+    "template": "He ___ to the office now, because he ___ an important meeting.",
+    "blanks": [
+      { "correct": "is driving", "options": ["drives", "is driving", "drove", "has driven"] },
+      { "correct": "has", "options": ["has", "have", "is having", "had"] }
+    ]
+  },
+  {
+    "template": "By this time tomorrow, we ___ all the owners and ___ their signatures.",
+    "blanks": [
+      { "correct": "will have visited", "options": ["visit", "visited", "will visit", "will have visited"] },
+      { "correct": "collected", "options": ["collect", "collected", "are collecting", "have collected"] }
+    ]
+  },
+  {
+    "template": "When the inspector ___, the workers ___ the last part of the façade.",
+    "blanks": [
+      { "correct": "arrived", "options": ["arrived", "arrive", "was arriving", "have arrived"] },
+      { "correct": "were finishing", "options": ["finished", "were finishing", "finish", "have finished"] }
+    ]
+  },
+  {
+    "template": "If you ___ regularly, you ___ stronger every month.",
+    "blanks": [
+      { "correct": "train", "options": ["train", "trains", "are training", "trained"] },
+      { "correct": "get", "options": ["get", "gets", "are getting", "got"] }
+    ]
+  },
+  {
+    "template": "He ___ always ___ heavy weights on leg day.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "had", "is", "was"] },
+      { "correct": "lifted", "options": ["lifted", "lifts", "lift", "lifting"] }
+    ]
+  },
+  {
+    "template": "While I ___ cardio, my friend ___ chest exercises.",
+    "blanks": [
+      { "correct": "was doing", "options": ["did", "was doing", "do", "have done"] },
+      { "correct": "was doing", "options": ["did", "was doing", "does", "has done"] }
+    ]
+  },
+  {
+    "template": "We ___ to the gym three times a week and we ___ hard every time.",
+    "blanks": [
+      { "correct": "go", "options": ["go", "goes", "are going", "went"] },
+      { "correct": "train", "options": ["train", "trains", "are training", "trained"] }
+    ]
+  },
+  {
+    "template": "Last month he ___ his diet and now he ___ much better.",
+    "blanks": [
+      { "correct": "changed", "options": ["changed", "change", "was changing", "has changed"] },
+      { "correct": "feels", "options": ["feels", "feel", "is feeling", "felt"] }
+    ]
+  },
+  {
+    "template": "I ___ my workout plan yesterday and today I ___ the first session.",
+    "blanks": [
+      { "correct": "wrote", "options": ["wrote", "write", "was writing", "have written"] },
+      { "correct": "am doing", "options": ["do", "am doing", "did", "have done"] }
+    ]
+  },
+  {
+    "template": "If you ___ enough sleep, your body ___ better.",
+    "blanks": [
+      { "correct": "get", "options": ["get", "gets", "are getting", "got"] },
+      { "correct": "recovers", "options": ["recovers", "recover", "is recovering", "recovered"] }
+    ]
+  },
+  {
+    "template": "She ___ usually ___ heavy weights, but today she ___ lighter ones.",
+    "blanks": [
+      { "correct": "does", "options": ["does", "do", "is doing", "did"] },
+      { "correct": "lift", "options": ["lift", "lifts", "is lifting", "lifted"] },
+      { "correct": "is using", "options": ["uses", "used", "is using", "has used"] }
+    ]
+  },
+  {
+    "template": "We ___ a new gym last week and we ___ it a lot.",
+    "blanks": [
+      { "correct": "joined", "options": ["joined", "join", "were joining", "have joined"] },
+      { "correct": "like", "options": ["like", "likes", "are liking", "liked"] }
+    ]
+  },
+  {
+    "template": "He ___ always ___ his training sessions in a notebook.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "had", "is", "was"] },
+      { "correct": "written down", "options": ["written down", "wrote down", "writes down", "writing down"] }
+    ]
+  },
+  {
+    "template": "Right now I ___ in the office and I ___ about the evening workout.",
+    "blanks": [
+      { "correct": "am sitting", "options": ["sit", "am sitting", "sat", "have sat"] },
+      { "correct": "am thinking", "options": ["think", "am thinking", "thought", "have thought"] }
+    ]
+  },
+  {
+    "template": "Yesterday we ___ legs and today we ___ a rest day.",
+    "blanks": [
+      { "correct": "trained", "options": ["trained", "train", "were training", "have trained"] },
+      { "correct": "have", "options": ["have", "has", "are having", "had"] }
+    ]
+  },
+  {
+    "template": "If he ___ too heavy weights, he ___ injured.",
+    "blanks": [
+      { "correct": "uses", "options": ["uses", "use", "is using", "used"] },
+      { "correct": "might get", "options": ["might get", "gets", "got", "is getting"] }
+    ]
+  },
+  {
+    "template": "The meeting ___ at six and the owners ___ very punctual today.",
+    "blanks": [
+      { "correct": "starts", "options": ["starts", "start", "is starting", "started"] },
+      { "correct": "are", "options": ["are", "were", "have been", "will be"] }
+    ]
+  },
+  {
+    "template": "I ___ the presentation now and I ___ to finish it before lunch.",
+    "blanks": [
+      { "correct": "am preparing", "options": ["prepare", "am preparing", "prepared", "have prepared"] },
+      { "correct": "want", "options": ["want", "wants", "am wanting", "wanted"] }
+    ]
+  },
+  {
+    "template": "We ___ the complaints list yesterday and today we ___ the most urgent ones.",
+    "blanks": [
+      { "correct": "updated", "options": ["updated", "update", "were updating", "have updated"] },
+      { "correct": "are handling", "options": ["handle", "are handling", "handled", "have handled"] }
+    ]
+  },
+  {
+    "template": "She ___ already ___ all invoices for this month.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "have", "had", "is"] },
+      { "correct": "issued", "options": ["issued", "issues", "issuing", "issue"] }
+    ]
+  },
+  {
+    "template": "They ___ to repaint the staircase because it ___ very dirty.",
+    "blanks": [
+      { "correct": "decided", "options": ["decided", "decide", "were deciding", "have decided"] },
+      { "correct": "was", "options": ["was", "is", "has been", "will be"] }
+    ]
+  },
+  {
+    "template": "If we ___ a better offer, we ___ the current contractor.",
+    "blanks": [
+      { "correct": "find", "options": ["find", "finds", "found", "are finding"] },
+      { "correct": "will change", "options": ["change", "changed", "will change", "have changed"] }
+    ]
+  },
+  {
+    "template": "He ___ always ___ calm during difficult meetings.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "had", "is", "was"] },
+      { "correct": "stayed", "options": ["stayed", "stays", "stay", "staying"] }
+    ]
+  },
+  {
+    "template": "Last week we ___ a big leak and we ___ the insurance company immediately.",
+    "blanks": [
+      { "correct": "had", "options": ["had", "have", "were having", "have had"] },
+      { "correct": "called", "options": ["called", "call", "are calling", "have called"] }
+    ]
+  },
+  {
+    "template": "I ___ the owners about the renovation and they ___ with the plan.",
+    "blanks": [
+      { "correct": "informed", "options": ["informed", "inform", "was informing", "have informed"] },
+      { "correct": "agreed", "options": ["agreed", "agree", "are agreeing", "have agreed"] }
+    ]
+  },
+  {
+    "template": "We ___ the quote today and we ___ it to the board tomorrow.",
+    "blanks": [
+      { "correct": "received", "options": ["received", "receive", "were receiving", "have received"] },
+      { "correct": "will show", "options": ["show", "showed", "will show", "have shown"] }
+    ]
+  },
+  {
+    "template": "She ___ usually ___ in the morning, but today she ___ in the evening.",
+    "blanks": [
+      { "correct": "works", "options": ["works", "work", "is working", "worked"] },
+      { "correct": "out", "options": ["out", "up", "off", "on"] },
+      { "correct": "is training", "options": ["trains", "is training", "trained", "has trained"] }
+    ]
+  },
+  {
+    "template": "If tenants ___ things in the corridor, we ___ them to remove them.",
+    "blanks": [
+      { "correct": "leave", "options": ["leave", "leaves", "left", "are leaving"] },
+      { "correct": "ask", "options": ["ask", "asks", "asked", "are asking"] }
+    ]
+  },
+  {
+    "template": "I ___ to the office now because I ___ an important document.",
+    "blanks": [
+      { "correct": "am going", "options": ["go", "am going", "went", "have gone"] },
+      { "correct": "forgot", "options": ["forgot", "forget", "have forgotten", "was forgetting"] }
+    ]
+  },
+  {
+    "template": "Yesterday we ___ all water meters and we ___ the readings into the system.",
+    "blanks": [
+      { "correct": "checked", "options": ["checked", "check", "were checking", "have checked"] },
+      { "correct": "entered", "options": ["entered", "enter", "were entering", "have entered"] }
+    ]
+  },
+  {
+    "template": "He ___ already ___ the protocol and now he ___ it to the owners.",
+    "blanks": [
+      { "correct": "has", "options": ["has", "have", "had", "is"] },
+      { "correct": "written", "options": ["written", "wrote", "writes", "writing"] },
+      { "correct": "is sending", "options": ["is sending", "sends", "sent", "has sent"] }
+    ]
+  },
+  {
+    "template": "We ___ to improve communication, so we ___ regular newsletters.",
+    "blanks": [
+      { "correct": "want", "options": ["want", "wants", "wanted", "are wanting"] },
+      { "correct": "send", "options": ["send", "sends", "are sending", "sent"] }
+    ]
+  },
+  {
+    "template": "If the board ___ the offer, we ___ the renovation in spring.",
+    "blanks": [
+      { "correct": "accepts", "options": ["accepts", "accept", "accepted", "is accepting"] },
+      { "correct": "will start", "options": ["start", "started", "will start", "have started"] }
+    ]
+  },
+  {
+    "template": "Last night I ___ very late because I ___ documents after the meeting.",
+    "blanks": [
+      { "correct": "went to bed", "options": ["went to bed", "go to bed", "was going to bed", "have gone to bed"] },
+      { "correct": "was reading", "options": ["read", "was reading", "reads", "have read"] }
+    ]
+  },
+  {
+    "template": "She ___ a long day at work, so she ___ to train today.",
+    "blanks": [
+      { "correct": "had", "options": ["had", "has", "have", "was having"] },
+      { "correct": "decided not", "options": ["decided not", "decides not", "is deciding not", "decide not"] }
+    ]
+  },
+  {
+    "template": "We ___ always ___ problems calmly and we ___ a solution.",
+    "blanks": [
+      { "correct": "have", "options": ["have", "has", "had", "are"] },
+      { "correct": "discussed", "options": ["discussed", "discuss", "are discussing", "have discussed"] },
+      { "correct": "find", "options": ["find", "finds", "found", "are finding"] }
+    ]
+  },
+  {
+    "template": "If you ___ your plan, you ___ better results in a few months.",
+    "blanks": [
+      { "correct": "follow", "options": ["follow", "follows", "followed", "are following"] },
+      { "correct": "will see", "options": ["see", "saw", "will see", "have seen"] }
+    ]
+  },
+  {
+    "template": "I ___ now that regular training ___ me more focused at work.",
+    "blanks": [
+      { "correct": "feel", "options": ["feel", "feels", "am feeling", "felt"] },
+      { "correct": "makes", "options": ["makes", "make", "made", "is making"] }
+    ]
+  },
+  {
+    "template": "They ___ the regulations last year and now everyone ___ them better.",
+    "blanks": [
+      { "correct": "updated", "options": ["updated", "update", "were updating", "have updated"] },
+      { "correct": "understands", "options": ["understands", "understand", "understood", "is understanding"] }
+    ]
+  },
+  {
+    "template": "We ___ a peaceful atmosphere in the building, so we ___ conflicts quickly.",
+    "blanks": [
+      { "correct": "want", "options": ["want", "wants", "wanted", "are wanting"] },
+      { "correct": "solve", "options": ["solve", "solves", "solved", "are solving"] }
     ]
   }
 ]
